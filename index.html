@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Moving Quote - Review & Accept</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(65, 105, 225, 0.1), transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(65, 105, 225, 0.15), transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(72, 118, 255, 0.08), transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #2a2a2a;
+            border-radius: 24px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.5), 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            animation: slideIn 0.6s ease-out;
+            border: 1px solid #3a3a3a;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4169E1 0%, #1E3A8A 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .logo {
+            max-width: 120px;
+            height: auto;
+            margin: 0 auto 20px;
+            display: block;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: white;
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .header p {
+            opacity: 0.95;
+            font-size: 15px;
+            color: rgba(255,255,255,0.95);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .customer-greeting {
+            padding: 30px;
+            background: #333333;
+            border-bottom: 1px solid #444444;
+        }
+        
+        .customer-greeting h2 {
+            font-size: 24px;
+            color: #ffffff;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .customer-greeting p {
+            color: #d1d5db;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .quote-details {
+            padding: 30px;
+            background: #2a2a2a;
+        }
+        
+        .quote-details h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quote-details h3::before {
+            content: '💰';
+            font-size: 24px;
+        }
+        
+        .detail-card {
+            background: #333333;
+            border: 2px solid #444444;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        .detail-card:hover {
+            box-shadow: 0 4px 12px rgba(65, 105, 225, 0.2);
+            transform: translateX(5px);
+            border-color: #4169E1;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .detail-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .detail-label {
+            color: #9ca3af;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .detail-value {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .total-card {
+            background: linear-gradient(135deg, #4169E1 0%, #1E3A8A 100%);
+            border: none;
+            margin-top: 20px;
+            box-shadow: 0 8px 24px rgba(65, 105, 225, 0.4);
+        }
+        
+        .total-card .detail-label {
+            color: rgba(255,255,255,0.9);
+            font-size: 16px;
+        }
+        
+        .total-card .detail-value {
+            color: #ffffff;
+            font-size: 32px;
+        }
+        
+        .move-info-section {
+            padding: 30px;
+            background: #333333;
+            border-top: 1px solid #444444;
+        }
+        
+        .move-info-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .move-info-section h3::before {
+            content: '📋';
+            font-size: 24px;
+        }
+        
+        .info-item {
+            margin-bottom: 14px;
+            font-size: 15px;
+            color: #d1d5db;
+            line-height: 1.6;
+            padding: 12px;
+            background: #3a3a3a;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            border: 1px solid #444444;
+        }
+        
+        .info-item:hover {
+            box-shadow: 0 4px 8px rgba(65, 105, 225, 0.2);
+            transform: translateX(5px);
+            border-color: #4169E1;
+        }
+        
+        .info-item strong {
+            color: #ffffff;
+            display: inline-block;
+            min-width: 140px;
+            font-weight: 600;
+        }
+        
+        .acceptance-section {
+            padding: 30px;
+            background: #2a2a2a;
+        }
+        
+        .acceptance-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #422006 0%, #78350f 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+        }
+        
+        .info-box p {
+            color: #fcd34d;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        .accept-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .accept-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.5);
+        }
+        
+        .accept-btn:active {
+            transform: translateY(0);
+        }
+        
+        .accept-btn:disabled {
+            background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            border: 4px solid #444444;
+            border-top: 4px solid #4169E1;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .message {
+            padding: 16px;
+            margin: 20px 30px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+            animation: slideIn 0.4s ease-out;
+        }
+        
+        .message.success {
+            background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+            color: #d1fae5;
+            border: 2px solid #10b981;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+        
+        .message.error {
+            background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+            color: #fecaca;
+            border: 2px solid #ef4444;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+        }
+        
+        .footer {
+            padding: 25px 30px;
+            background: #333333;
+            border-top: 1px solid #444444;
+            text-align: center;
+        }
+        
+        .footer p {
+            color: #9ca3af;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .footer a {
+            color: #4169E1;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 640px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                border-radius: 20px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .customer-greeting, .quote-details, .move-info-section, .acceptance-section {
+                padding: 20px;
+            }
+            
+            .detail-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            
+            .detail-value {
+                font-size: 24px;
+            }
+            
+            .total-card .detail-value {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://i.imgur.com/3H02zQ5.png" alt="Just Move Vancouver Logo" class="logo">
+            <h1 id="companyName">Just Move Vancouver</h1>
+            <p>Review your personalized moving estimate</p>
+        </div>
+        
+        <div class="customer-greeting">
+            <h2 id="customerGreeting">Thank you for your quote request!</h2>
+            <p>Thank you for requesting a quote. We've prepared a detailed estimate for your move. Please review the details below and accept the quote to proceed.</p>
+        </div>
+        
+        <div class="quote-details">
+            <h3>Quote Breakdown</h3>
+            
+            <div class="detail-card">
+                <div class="detail-row">
+                    <span class="detail-label">💼 Number of Movers</span>
+                    <span class="detail-value" id="numMovers">-</span>
+                </div>
+            </div>
+            
+            <div class="detail-card">
+                <div class="detail-row">
+                    <span class="detail-label">⏱️ Estimated Hours</span>
+                    <span class="detail-value" id="estimatedHours">-</span>
+                </div>
+            </div>
+            
+            <div class="detail-card">
+                <div class="detail-row">
+                    <span class="detail-label">📅 Preferred Move Date</span>
+                    <span class="detail-value" id="moveDate">-</span>
+                </div>
+            </div>
+            
+            <div class="detail-card total-card">
+                <div class="detail-row">
+                    <span class="detail-label">Total Price (After Tax)</span>
+                    <span class="detail-value" id="totalPrice">$0.00</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="move-info-section">
+            <h3>Move Details</h3>
+            <div class="info-item">
+                <strong>📍 Pickup:</strong> <span id="pickupAddress">-</span>
+            </div>
+            <div class="info-item">
+                <strong>📍 Drop-off:</strong> <span id="dropoffAddress">-</span>
+            </div>
+        </div>
+        
+        <div class="acceptance-section">
+            <h3>Ready to Move Forward?</h3>
+            
+            <div class="info-box">
+                <p>⏰ <strong>This quote is valid for 30 days.</strong> Once you accept, we'll check availability for your preferred date and get back to you within 24 hours to finalize all the details.</p>
+            </div>
+            
+            <button class="accept-btn" id="acceptBtn">
+                <span>✅ Accept Quote & Continue</span>
+            </button>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p style="margin-top: 15px; color: #9ca3af; font-weight: 600;">Processing your acceptance...</p>
+        </div>
+        
+        <div class="message" id="message"></div>
+        
+        <div class="footer">
+            <p>Questions about your quote? Contact us at <a href="mailto:contact@company.com" id="companyEmail">contact@company.com</a></p>
+            <p style="margin-top: 10px;">Thank you for choosing us for your move!</p>
+        </div>
+    </div>
+    
+    <script>
+        // Company information (hardcoded)
+        const COMPANY_NAME = 'Just Move Vancouver';
+        const COMPANY_EMAIL = 'bookings@justmovevancouver.ca';
+        const COMPANY_LOGO = 'https://i.imgur.com/3H02zQ5.png';
+        
+        // Get URL parameters (only what's needed)
+        const urlParams = new URLSearchParams(window.location.search);
+        const recordId = urlParams.get('id');
+        const customerName = urlParams.get('name') ? decodeURIComponent(urlParams.get('name')) : null;
+        const numMovers = urlParams.get('movers');
+        const estimatedHours = urlParams.get('hours') ? decodeURIComponent(urlParams.get('hours')) : null;
+        const totalPrice = urlParams.get('price');
+        const moveDate = urlParams.get('date') ? decodeURIComponent(urlParams.get('date')) : null;
+        const pickupAddress = urlParams.get('pickup') ? decodeURIComponent(urlParams.get('pickup')) : null;
+        const dropoffAddress = urlParams.get('dropoff') ? decodeURIComponent(urlParams.get('dropoff')) : null;
+        
+        // Populate the page with data
+        if (customerName) {
+            document.getElementById('customerGreeting').textContent = `${customerName}`;
+        }
+        
+        document.getElementById('companyName').textContent = COMPANY_NAME;
+        
+        if (numMovers) {
+            document.getElementById('numMovers').textContent = numMovers;
+        }
+        
+        if (estimatedHours) {
+            document.getElementById('estimatedHours').textContent = estimatedHours;
+        }
+        
+        if (totalPrice) {
+            document.getElementById('totalPrice').textContent = `$${totalPrice}`;
+        }
+        
+        if (moveDate) {
+            document.getElementById('moveDate').textContent = moveDate;
+        }
+        
+        if (pickupAddress) {
+            document.getElementById('pickupAddress').textContent = pickupAddress;
+        }
+        
+        if (dropoffAddress) {
+            document.getElementById('dropoffAddress').textContent = dropoffAddress;
+        }
+        
+        document.getElementById('companyEmail').href = `mailto:${COMPANY_EMAIL}`;
+        document.getElementById('companyEmail').textContent = COMPANY_EMAIL;
+        
+        // Handle quote acceptance
+        document.getElementById('acceptBtn').addEventListener('click', async function() {
+            if (!recordId) {
+                showMessage('❌ Error: Missing record ID. Please contact support.', 'error');
+                return;
+            }
+            
+            // Show loading state
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('acceptBtn').disabled = true;
+            
+            try {
+                const response = await fetch('https://n8n-movers-project-n8n.5gwahg.easypanel.host/webhook/7ecd108c-a7bc-4998-8f3d-36f0378dc5b6', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        recordId: recordId,
+                        customerName: customerName,
+                        acceptedAt: new Date().toISOString()
+                    })
+                });
+                
+                if (response.ok) {
+                    showMessage('✅ Quote accepted successfully! We\'ll be in touch within 24 hours to confirm availability and finalize details.', 'success');
+                    document.getElementById('acceptBtn').style.display = 'none';
+                    
+                    // Optional: redirect after 3 seconds
+                    setTimeout(() => {
+                        // You can redirect to a success page if you want
+                        // window.location.href = 'success-page-url';
+                    }, 3000);
+                } else {
+                    throw new Error('Submission failed');
+                }
+            } catch (error) {
+                console.error('Acceptance error:', error);
+                showMessage('❌ Something went wrong. Please try again or contact us directly.', 'error');
+                document.getElementById('acceptBtn').disabled = false;
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        });
+        
+        function showMessage(text, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = text;
+            messageEl.className = 'message ' + type;
+            messageEl.style.display = 'block';
+            
+            // Scroll to message
+            messageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+</body>
+</html>
